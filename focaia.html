@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FocaIA · La reception digitale con l'AI per hotel, B&amp;B e case vacanza</title>
+<meta name="description" content="FocaIA risponde agli ospiti su WhatsApp e sulla chat del sito a qualsiasi ora, prende e conferma le prenotazioni e affianca la struttura con planning, listino, agenda e statistiche.">
+<link rel="canonical" href="https://giuseppetrotta82.github.io/focaia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://giuseppetrotta82.github.io/focaia.html">
+<meta property="og:site_name" content="Giuseppe Trotta">
+<meta property="og:title" content="FocaIA · La reception digitale con l'AI per hotel, B&amp;B e case vacanza">
+<meta property="og:description" content="Risponde agli ospiti su WhatsApp a qualsiasi ora, anche ai vocali, prende le prenotazioni e affianca la struttura con il gestionale.">
+<meta property="og:image" content="https://giuseppetrotta82.github.io/img/focaia/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo di FocaIA con la scritta: la reception digitale per hotel, B&amp;B e case vacanza">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1324">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Statistiche anonime con Umami, senza cookie (come nelle altre pagine del sito).
+  if (window.self === window.top) {
+    var u = document.createElement('script');
+    u.defer = true;
+    u.src = 'https://cloud.umami.is/script.js';
+    u.setAttribute('data-website-id', '0dba3a65-884b-463e-ad48-1e24ae9fd32e');
+    u.setAttribute('data-domains', 'giuseppetrotta82.github.io');
+    u.setAttribute('data-exclude-search', 'true');
+    document.head.appendChild(u);
+    // Cloudflare Web Analytics: anch'esso senza cookie, stessa regola (solo fuori dall'animazione)
+    if (location.hostname === 'giuseppetrotta82.github.io') {
+      var cf = document.createElement('script');
+      cf.type = 'module';
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', '{"token": "210a8821b2b943499ca80351556585a0"}');
+      document.head.appendChild(cf);
+    }
+  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FocaIA",
+  "alternateName": "FocaIA, la reception digitale",
+  "url": "https://giuseppetrotta82.github.io/focaia.html",
+  "image": "https://giuseppetrotta82.github.io/img/focaia/anteprima-social.jpg",
+  "description": "Reception digitale con l'intelligenza artificiale per hotel, B&B e case vacanza: risponde agli ospiti su WhatsApp e sulla chat del sito, prende e gestisce le prenotazioni e include planning, listino, agenda, rubrica e statistiche.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, Android",
+  "inLanguage": "it",
+  "author": { "@type": "Person", "name": "Giuseppe Trotta", "url": "https://giuseppetrotta82.github.io/" }
+}
+</script>
+<style>
+/* Pagina di FocaIA: stessa grafica del sito, con il blu notte e l'oro del marchio */
+.fx-hero { padding-block: 40px 72px; }
+.fx-hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.fx-hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; }
+.fx-hero h1 em { font-style: normal; color: var(--sun); }
+.fx-hero .lead { font-size: clamp(18px, 2vw, 21px); color: var(--dim); }
+.fx-hero .text { display: grid; gap: 24px; }
+.fx-hero .stage.fia { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+.fx-status { display: inline-flex; gap: 10px; align-items: center; color: var(--dim); font-size: 15px; }
+.fx-status i { width: 8px; height: 8px; border-radius: 50%; background: #E2B04A; box-shadow: 0 0 10px #E2B04A; }
+.gold { color: #E2B04A; }
+@media (max-width: 860px) { .fx-hero .wrap { grid-template-columns: 1fr; } }
+
+.fx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fx-step { background: var(--night-2); border-radius: 22px; padding: 28px; display: grid; gap: 10px; align-content: start; }
+.fx-step .n { font: 600 15px var(--display); color: var(--sun); }
+.fx-step h3 { font-size: 22px; }
+.fx-step p { color: var(--dim); }
+@media (max-width: 860px) { .fx-steps { grid-template-columns: 1fr; } }
+
+/* Esempio di conversazione su WhatsApp, disegnato (struttura, nomi e messaggi inventati) */
+.fx-wa-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.fx-wa-wrap .copy { display: grid; gap: 16px; }
+.fx-wa-wrap .copy p { color: var(--dim); font-size: 18px; }
+.fx-phone { width: min(100%, 360px); margin-inline: auto; border-radius: 40px; border: 10px solid #05070f; background: #0b141a; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.6); font-size: 15px; line-height: 1.4; }
+.fx-phone .bar { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #202c33; }
+.fx-phone .av { width: 40px; height: 40px; border-radius: 50%; background: #0B2430; display: grid; place-items: center; font: 700 17px Georgia, serif; color: #F3EEE3; flex: none; }
+.fx-phone .av b { color: #E2B04A; font: 700 10px var(--body); margin-left: 1px; }
+.fx-phone .who b { display: block; color: #e9edef; font-weight: 600; }
+.fx-phone .who span { color: #8696a0; font-size: 13px; }
+.fx-phone .chat { padding: 16px 12px 20px; display: grid; gap: 8px; background: #0b141a; }
+.fx-phone .day { justify-self: center; background: #182229; color: #8696a0; font-size: 12px; padding: 3px 10px; border-radius: 8px; margin: 4px 0; }
+.fx-phone .m { max-width: 84%; padding: 7px 10px; border-radius: 10px; color: #e9edef; }
+.fx-phone .in { background: #202c33; justify-self: start; border-top-left-radius: 2px; }
+.fx-phone .out { background: #005c4b; justify-self: end; border-top-right-radius: 2px; }
+.fx-phone .m small { display: block; text-align: right; color: rgba(233,237,239,.55); font-size: 11px; margin-top: 2px; }
+.fx-phone .voice { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+.fx-phone .voice .play { width: 30px; height: 30px; border-radius: 50%; background: #e9edef; color: #005c4b; display: grid; place-items: center; font-size: 11px; flex: none; }
+.fx-phone .voice .wave { flex: 1; height: 20px; background: repeating-linear-gradient(90deg, #8fd9c9 0 2px, transparent 2px 5px); clip-path: polygon(0 40%, 8% 15%, 16% 45%, 24% 5%, 32% 40%, 40% 20%, 48% 50%, 56% 10%, 64% 45%, 72% 25%, 80% 40%, 88% 15%, 100% 40%, 100% 60%, 88% 85%, 80% 60%, 72% 75%, 64% 55%, 56% 90%, 48% 50%, 40% 80%, 32% 60%, 24% 95%, 16% 55%, 8% 85%, 0 60%); }
+.fx-phone .voice + .tr { font-size: 13px; color: #b7c3ca; font-style: italic; }
+.fx-phone .room { padding: 3px; }
+.fx-phone .room .ph { position: relative; height: 130px; border-radius: 8px; overflow: hidden; }
+.fx-phone .room .ph span { position: absolute; left: 8px; bottom: 6px; font-size: 12px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.fx-phone .room p { padding: 6px 7px 2px; }
+.fx-phone .code { font: 600 14px ui-monospace, Consolas, monospace; color: #E2B04A; }
+.fx-note { color: var(--dim); font-size: 13px; text-align: center; margin-top: 12px; }
+@media (max-width: 860px) { .fx-wa-wrap { grid-template-columns: 1fr; } }
+
+.fx-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fx-feat div { border-top: 1px solid var(--night-3); padding-top: 18px; display: grid; gap: 6px; }
+.fx-feat b { font: 600 18px var(--display); }
+.fx-feat p { color: var(--dim); }
+@media (max-width: 860px) { .fx-feat { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .fx-feat { grid-template-columns: 1fr; } }
+
+.fx-privacy { background: var(--bone); color: var(--night); }
+.fx-privacy .kicker { color: #8a5a00; }
+.fx-privacy .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+.fx-privacy h2 { font-size: clamp(28px, 4vw, 42px); }
+.fx-privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.fx-privacy li { padding-left: 30px; position: relative; color: #4a4e5e; }
+.fx-privacy li::before { content: "✳"; position: absolute; left: 0; color: #c98a00; }
+.fx-privacy li b { color: var(--night); }
+@media (max-width: 860px) { .fx-privacy .grid { grid-template-columns: 1fr; } }
+
+.fx-cta { text-align: center; display: grid; gap: 18px; justify-items: center; }
+.fx-cta h2 { max-width: 20ch; }
+.fx-cta p { color: var(--dim); max-width: 560px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">giuseppe<span>trotta</span></a>
+  <a class="btn" href="./#lavori">Tutti i progetti</a>
+</div></header>
+
+<main id="contenuto">
+<section class="fx-hero"><div class="wrap">
+  <div class="text">
+    <span class="kicker">Foca<span class="gold">IA</span> · La reception digitale</span>
+    <h1>La reception che risponde agli ospiti <em>anche alle tre di notte.</em></h1>
+    <p class="lead">Foca<span class="gold">IA</span> è pensata per hotel, B&amp;B e case vacanza. Risponde su WhatsApp e sulla chat del sito, capisce anche i vocali, dà prezzi e disponibilità e prende le prenotazioni. Chi gestisce la struttura ritrova tutto nel gestionale, dal computer o dall'app sul telefono.</p>
+    <span class="fx-status"><i></i>Il nome unisce la pietra focaia, il focolare dell'accoglienza e l'IA</span>
+  </div>
+  <div class="stage fia" role="img" aria-label="Il logo di FocaIA: una f color crema che si inchina verso la scritta IA dorata">
+    <svg class="fia-icon" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#0B2430"/><g transform="translate(112,392) scale(.176,-.176)"><path class="fia-f" fill="#F3EEE3" d="M1004 1379Q1004 1354 996.0 1324.0Q988 1294 970 1273Q949 1248 923.0 1235.0Q897 1222 845 1222Q766 1222 721.0 1277.0Q676 1332 625 1460Q585 1443 560.0 1372.0Q535 1301 535 1067V988H811V880H537V191Q537 152 555.0 130.5Q573 109 602 99Q626 91 665.0 83.5Q704 76 735 73V0H60V73Q86 75 110.5 78.0Q135 81 154 88Q186 100 197.5 122.5Q209 145 209 182V880H6V988H209Q209 1095 240.0 1195.5Q271 1296 336 1375Q399 1453 502.0 1501.0Q605 1549 744 1549Q868 1549 936.0 1502.0Q1004 1455 1004 1379Z"/></g><g fill="#E2B04A"><path transform="translate(294,398) scale(.066,-.066)" d="M140 0V1466H436V0Z"/><path transform="translate(332,398) scale(.066,-.066)" d="M1471 0H1149L1021 333H435L314 0H0L571 1466H884ZM926 580 724 1124 526 580Z"/></g></svg>
+    <span class="fia-name" aria-hidden="true">Foca<b>IA</b></span>
+  </div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap">
+  <div class="head"><div><span class="kicker">Come funziona</span><h2>Dal primo messaggio al check-out</h2></div></div>
+  <div class="fx-steps">
+    <div class="fx-step"><span class="n">1</span><h3>Impara la struttura</h3><p>Camere, tipologie, listino, orari, servizi, regole della casa e risposte alle domande frequenti. Si caricano una volta e l'assistente li usa per rispondere con i dati veri, senza inventare.</p></div>
+    <div class="fx-step"><span class="n">2</span><h3>Risponde agli ospiti</h3><p>Su WhatsApp e sulla chat del sito, nella lingua di chi scrive. Controlla la disponibilità, propone le camere libere con il prezzo, manda le foto e guida l'ospite passo passo fino alla prenotazione.</p></div>
+    <div class="fx-step"><span class="n">3</span><h3>Aggiorna il gestionale</h3><p>La prenotazione finisce subito nel planning, confermata o in attesa a seconda delle regole scelte. Lo staff riceve la notifica e, quando serve, prende in mano la conversazione con un clic.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap fx-wa-wrap">
+  <div class="copy">
+    <span class="kicker">Su WhatsApp</span>
+    <h2>Una prenotazione in pochi messaggi</h2>
+    <p>L'ospite scrive come farebbe con una persona, anche con un vocale. Foca<span class="gold">IA</span> capisce date, numero di ospiti e preferenze, propone le soluzioni a scelta con lettere A, B, C e conferma con un codice di prenotazione.</p>
+    <p>Con lo stesso codice l'ospite può spostare o cancellare la prenotazione dalla chat, sempre con una conferma prima di ogni modifica. Chi ha già una prenotazione attiva riceve un promemoria, così non ne fa due per sbaglio.</p>
+  </div>
+  <div>
+    <div class="fx-phone" role="img" aria-label="Esempio di conversazione su WhatsApp tra un ospite e l'assistente di un B&amp;B">
+      <div class="bar"><span class="av">f<b>IA</b></span><span class="who"><b>B&amp;B Il Glicine</b><span>online</span></span></div>
+      <div class="chat" aria-hidden="true">
+        <span class="day">Oggi</span>
+        <div class="m out voice"><span class="play">▶</span><span class="wave"></span></div>
+        <div class="m out tr">«Buonasera, avete una camera per due dal 12 al 14 dicembre?»<small>23:48</small></div>
+        <div class="m in">Buonasera! Per 2 persone dal 12 al 14 dicembre (2 notti) ho libere:<br><b>A.</b> Standard · 140 €<br><b>B.</b> Con vasca idromassaggio · 220 €<br>Quale preferisce?<small>23:48</small></div>
+        <div class="m out">B! Avete delle foto?<small>23:49</small></div>
+        <div class="m in room"><div class="ph" role="presentation"><svg viewBox="0 0 300 130" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#e9dcc6"/><rect y="96" width="300" height="34" fill="#c7a77f"/><rect x="196" y="18" width="70" height="56" rx="4" fill="#bfe0f2"/><path d="M196 46h70M231 18v56" stroke="#fff" stroke-width="3"/><rect x="24" y="52" width="10" height="50" rx="3" fill="#8a6440"/><rect x="24" y="70" width="130" height="30" rx="8" fill="#fbf7f0"/><rect x="34" y="60" width="34" height="16" rx="6" fill="#fff"/><rect x="70" y="64" width="84" height="36" rx="8" fill="#d9a8a0"/><rect x="170" y="80" width="110" height="30" rx="14" fill="#fff"/><rect x="176" y="84" width="98" height="14" rx="7" fill="#9fd3e6"/><circle cx="182" cy="76" r="3" fill="#aaa"/></svg><span>Camera con vasca idromassaggio</span></div><p>Eccola! A nome di chi registro la prenotazione?</p><small>23:49</small></div>
+        <div class="m out">Marco Esposito<small>23:49</small></div>
+        <div class="m in">Fatto, Marco! ✅ Camera con vasca idromassaggio, 12–14 dicembre, 2 ospiti. Codice <span class="code">FX7K2Q</span>: le serve per spostare o cancellare.<small>23:50</small></div>
+      </div>
+    </div>
+    <p class="fx-note">Esempio illustrativo: struttura, nomi, prezzi e messaggi sono inventati.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap">
+  <div class="head"><div><span class="kicker">Cosa sa fare</span><h2>L'assistente per gli ospiti</h2></div></div>
+  <div class="fx-feat">
+    <div><b>Sempre disponibile</b><p>Risponde in pochi secondi, di giorno e di notte, su WhatsApp e con la chat da mettere sul sito della struttura.</p></div>
+    <div><b>Capisce i vocali</b><p>I messaggi vocali vengono trascritti e capiti in qualsiasi lingua. Lo staff può comunque riascoltarli dal gestionale.</p></div>
+    <div><b>Prezzi giusti</b><p>Calcola il prezzo notte per notte con il listino: tariffe del sabato, day use a ore o fino a mezzanotte, supplementi ed extra.</p></div>
+    <div><b>Foto delle camere</b><p>Quando l'ospite chiede di vedere la camera manda le foto giuste, e dopo la conferma propone di vederle.</p></div>
+    <div><b>Prenota, sposta, cancella</b><p>Conferma da solo quando la camera è libera, entro limiti anti-abuso. Sposta e cancella solo con il codice e la conferma dell'ospite.</p></div>
+    <div><b>Passa la parola</b><p>Se l'ospite vuole parlare con una persona o c'è un reclamo, avvisa lo staff, che prende in mano la chat.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap">
+  <div class="head"><div><span class="kicker">Per chi gestisce</span><h2>Il gestionale della struttura</h2></div></div>
+  <div class="fx-feat">
+    <div><b>Planning e prenotazioni</b><p>Il calendario delle camere, i day use impilati nella giornata, il conto, le pulizie e gli incassi da ricevere.</p></div>
+    <div><b>Versione semplice</b><p>Chi vuole l'essenziale vede solo Oggi, WhatsApp, prenotazioni, agenda e impostazioni. La versione completa si attiva quando serve.</p></div>
+    <div><b>Statistiche</b><p>Incassi per mese, tipologia e canale, presenze e occupazione, con l'esportazione pronta per il commercialista.</p></div>
+    <div><b>Rubrica e automazioni</b><p>Clienti e contatti in un posto solo, messaggi automatici di conferma, promemoria e richiesta di recensione.</p></div>
+    <div><b>Team con ruoli</b><p>Proprietario, direttore, reception, pulizie: ognuno vede solo quello che gli serve.</p></div>
+    <div><b>App Android</b><p>Accesso con impronta, notifiche delle nuove prenotazioni e dei messaggi, tutto il gestionale in tasca.</p></div>
+  </div>
+</div></section>
+
+<section class="fx-privacy"><div class="wrap grid">
+  <div><span class="kicker">Sicurezza e riservatezza</span><h2>I dati degli ospiti vanno protetti</h2></div>
+  <ul>
+    <li><b>Conversazioni cancellate in automatico</b> dopo il periodo scelto, 30 giorni se non si cambia nulla, tranne per chi ha una prenotazione in corso.</li>
+    <li><b>Nessuna informazione sugli altri ospiti:</b> l'assistente non rivela chi soggiorna nella struttura, e la password del Wi-Fi la dà solo a chi è già in casa.</li>
+    <li><b>Protetta dagli abusi:</b> limiti sui messaggi e sulle prenotazioni, blocco dopo troppi codici sbagliati, foto delle camere senza dati nascosti.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap fx-cta">
+  <span class="kicker">Foca<span class="gold">IA</span> oggi</span>
+  <h2>Vuoi provarla nella tua struttura?</h2>
+  <p>Foca<span class="gold">IA</span> è in fase di prova. Se gestisci un hotel, un B&amp;B o una casa vacanza e vuoi un assistente che risponda agli ospiti al posto tuo, scrivimi: la configuriamo insieme.</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn btn-sun" href="./#contatti" data-umami-event="FocaIA: scrivimi">Scrivimi →</a>
+    <a class="btn" href="./#lavori" data-umami-event="FocaIA: altri progetti">Gli altri progetti</a>
+  </div>
+  <p style="font-size:15px">Tecnologie: Python · FastAPI · SQLite · Groq · Gemini · WhatsApp · Kotlin</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><b>Giuseppe Trotta</b><span>App Android, web app e intelligenza artificiale per le aziende.</span></div>
+    <div><b>Progetti</b><a href="./#lavori">Tutti i progetti</a><a href="lumen.html">Lumen</a><a href="focaia.html">Foca<span class="gold">IA</span></a></div>
+    <div><b>Contatti</b><a href="./#contatti">Modulo di contatto</a><a href="https://www.linkedin.com/in/giuseppe-trotta-0851b6442" rel="noopener" data-umami-event="Clic LinkedIn">LinkedIn</a></div>
+    <div><b>Dove lavoro</b><span>Salerno e provincia</span><span>In remoto in tutta Italia</span></div>
+  </div>
+  <div class="legal"><span>© 2026 Giuseppe Trotta</span><span><a href="privacy.html">Privacy e cookie</a></span></div>
+</div></footer>
+<script src="assets/focaia-logo.js" defer></script>
+</body>
+</html>
