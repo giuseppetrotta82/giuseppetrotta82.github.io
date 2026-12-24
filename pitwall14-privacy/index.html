@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitWall14 — Informativa sulla privacy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto; padding: 32px 20px 80px; max-width: 760px;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #15181f; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e6e8ee; background: #11141b; } }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.22rem; margin: 40px 0 10px; }
+  h3 { font-size: 1.02rem; margin: 24px 0 6px; }
+  .sub { color: #6b7280; margin: 0 0 8px; }
+  .data { color: #6b7280; font-size: .92rem; margin: 0 0 28px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: .95rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(128,128,128,.28); vertical-align: top; }
+  th { font-weight: 600; }
+  ul { padding-left: 22px; }
+  li { margin: 5px 0; }
+  hr { border: 0; border-top: 1px solid rgba(128,128,128,.3); margin: 56px 0 40px; }
+  a { color: #1a5fd0; }
+  @media (prefers-color-scheme: dark) { a { color: #7fb0ff; } }
+  .lingue { font-size: .95rem; margin: 0 0 24px; }
+  .breve { border-left: 3px solid #f0b429; padding-left: 14px; margin: 0 0 26px; }
+  .box { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 14px 16px; margin: 18px 0; }
+</style>
+</head>
+<body>
+
+
+<h1>Informativa sulla privacy — PitWall14</h1>
+<p class="sub">Si applica all'applicazione Android PitWall14 (<code>com.pitwall14.app</code>).</p>
+<p class="data">Ultimo aggiornamento: 24 dicembre 2026</p>
+<p class="lingue"><strong>Italiano</strong> · <a href="en/">English</a></p>
+<p class="breve"><strong>In breve.</strong> PitWall14 conserva il tuo account, le tue
+scuderie, i messaggi e le aperture verificate delle app in test. Non vende dati e non
+profila nessuno. L’elenco delle applicazioni che usi non lascia il telefono: al server
+arriva solo se hai aperto l’app che stavi testando e per quanto tempo. Foto del profilo
+e copertina restano sul dispositivo. I giudizi restano dentro PitWall14 e non diventano
+mai recensioni sul Play Store.</p>
+
+
+<p>PitWall14 mette in contatto sviluppatori Android che si provano a vicenda le applicazioni.
+Questa pagina spiega quali dati l'app raccoglie, perché, con chi li condivide e come si
+possono cancellare. È scritta sul comportamento effettivo dell'applicazione.</p>
+
+<h2>Chi tratta i dati</h2>
+<p>Il titolare del trattamento è lo sviluppatore di PitWall14. Per qualsiasi richiesta
+relativa ai tuoi dati, compresa la cancellazione, è possibile scrivere all’indirizzo di
+contatto indicato nella scheda dell’app su Google Play.</p>
+
+<h2>Dati che l'app raccoglie</h2>
+
+<h3>Account</h3>
+<table>
+  <tr><th>Dato</th><th>Perché</th></tr>
+  <tr><td>Indirizzo email</td><td>Identifica il tuo account e ti permette di rientrare.</td></tr>
+  <tr><td>Nome visualizzato</td><td>Ti rende riconoscibile ai compagni di scuderia.</td></tr>
+  <tr><td>Immagine del profilo Google, se accedi con Google</td><td>Mostrata accanto al tuo nome.</td></tr>
+</table>
+<p>L'accesso avviene tramite Firebase Authentication. Se usi email e password, la password
+non è nota né allo sviluppatore né all'app: la custodisce Firebase in forma cifrata.</p>
+
+<h3>Attività dentro l'app</h3>
+<table>
+  <tr><th>Dato</th><th>Perché</th></tr>
+  <tr><td>Scuderie a cui partecipi e applicazioni che hai caricato</td><td>Far funzionare i gruppi di test.</td></tr>
+  <tr><td>Registrazioni di apertura: quale applicazione hai aperto, in che giorno, per quanti secondi è rimasta in primo piano</td><td>Dimostrare allo sviluppatore che il test è avvenuto e assegnare i punti.</td></tr>
+  <tr><td>Punti e movimenti del saldo</td><td>Tenere il conto, e permetterti di ricostruirlo.</td></tr>
+  <tr><td>Messaggi di chat, con la scuderia o individuali</td><td>Consegnarli al destinatario.</td></tr>
+  <tr><td>Giudizi che lasci su un'applicazione: stelle e testo</td><td>Recapitarli a chi l'ha caricata. <strong>Restano dentro PitWall14 e non diventano mai recensioni sul Play Store.</strong></td></tr>
+  <tr><td>Segnalazioni di messaggi</td><td>Trattare gli abusi.</td></tr>
+</table>
+
+<h3>Dispositivo</h3>
+<table>
+  <tr><th>Dato</th><th>Perché</th></tr>
+  <tr><td>Identificativo per le notifiche (token Firebase Cloud Messaging)</td><td>Avvisarti quando ricevi un messaggio. Si cancella quando disinstalli l'app.</td></tr>
+  <tr><td>Attestazione Google Play Integrity</td><td>Verificare che l'app in esecuzione sia quella pubblicata e non manomessa.</td></tr>
+</table>
+
+<h2>L'accesso ai dati di utilizzo</h2>
+<div class="box">
+<p>PitWall14 chiede il permesso <em>Accesso ai dati di utilizzo</em>
+(<code>PACKAGE_USAGE_STATS</code>). Serve a una cosa sola: verificare che tu abbia
+davvero aperto l'applicazione che stai testando, invece di chiederti di dichiararlo.</p>
+<p><strong>L'elenco delle applicazioni che usi non lascia il telefono.</strong> La lettura
+avviene sul dispositivo e riguarda solo le applicazioni della tua scuderia. Al server
+arrivano unicamente: l'identificativo dell'applicazione in test, se l'apertura risulta
+verificata, e per quanti millisecondi è rimasta in primo piano.</p>
+<p>Il permesso è facoltativo. Senza, l'app continua a funzionare: dichiari tu le aperture
+e il punteggio di quelle dichiarate è più basso.</p>
+</div>
+
+<h2>Dati che restano sul telefono</h2>
+<p>Non vengono inviati da nessuna parte:</p>
+<ul>
+  <li>la foto del profilo e l'immagine di copertina che scegli dalla galleria;</li>
+  <li>la lingua scelta e le altre preferenze locali;</li>
+  <li>tutto quanto letto tramite l'accesso ai dati di utilizzo, salvo l'esito descritto sopra.</li>
+</ul>
+
+<h2>Con chi sono condivisi</h2>
+<ul>
+  <li><strong>Altri utenti di PitWall14.</strong> Il tuo nome, l'immagine del profilo, le
+      applicazioni che carichi e i messaggi che scrivi sono visibili ai membri della tua
+      scuderia. I giudizi che lasci sono visibili a chi ha caricato l'applicazione.</li>
+  <li><strong>Google</strong>, come fornitore dei servizi su cui l'app si appoggia:
+      Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging,
+      Play Integrity e Google AdMob.</li>
+</ul>
+<p>I dati non sono venduti né ceduti a terzi per finalità pubblicitarie o commerciali.</p>
+
+<h2>Pubblicità</h2>
+<p>L'app mostra annunci tramite Google AdMob. Nei paesi dove è richiesto il consenso,
+prima di qualsiasi richiesta di annuncio compare il modulo di consenso di Google:
+se non lo accordi, nessuna richiesta parte. Le scelte si possono cambiare in seguito
+dalle impostazioni dell'app. Il trattamento dei dati pubblicitari da parte di Google è
+descritto nelle <a href="https://policies.google.com/technologies/partner-sites">norme di Google</a>.</p>
+
+<h2>Dove sono conservati e per quanto</h2>
+<p>I dati sono conservati sull'infrastruttura Google Cloud di Firebase, in Europa
+(<code>europe-west1</code>), e restano finché l'account esiste. Se chiedi la cancellazione,
+account, profilo, punti, registrazioni di apertura, giudizi e token di notifica vengono
+eliminati. I messaggi già recapitati possono restare visibili ai destinatari.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli o riceverne una copia,
+e opporti al trattamento. Scrivi all'indirizzo indicato sopra. Se ritieni che i tuoi dati
+siano trattati in modo scorretto puoi rivolgerti all'autorità di controllo del tuo paese
+(in Italia, il Garante per la protezione dei dati personali).</p>
+
+<h2>Minori</h2>
+<p>PitWall14 si rivolge a sviluppatori di applicazioni e non è destinata ai minori di 16 anni.
+L'app non raccoglie consapevolmente dati di minori di quell'età.</p>
+
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia, la data in alto viene aggiornata. I cambiamenti sostanziali
+saranno segnalati dentro l'app.</p>
+
+
+</body>
+</html>
