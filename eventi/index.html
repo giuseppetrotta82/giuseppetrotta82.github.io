@@ -2,15 +2,15 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Accendi il 2027</title>
-<meta name="claude:search" content="Accendi il 2027: giochino di Capodanno in italiano da aprire sul telefono. Si toccano i razzi numerati in ordine, da 10 a 1, per fare il conto alla rovescia: ognuno esplode in un fuoco d'artificio e muove l'orologio verso mezzanotte. Alla fine il cielo scrive 2027 e compaiono gli auguri. Scena notturna di Salerno sul mare, con castello, campanile, lungomare e palme; gioco arcade di riflessi, biglietto d'auguri interattivo, con un badge che porta al sito dell'autore.">
-<meta name="description" content="Gli auguri di Buon Anno di Giuseppe Trotta: tocca i razzi in ordine, da 10 a 1, e porta l'orologio del campanile a mezzanotte. Capodanno 2027 a Salerno.">
+<meta name="claude:search" content="Accendi il 2027: giochino di Capodanno in italiano da aprire sul telefono. Si prendono al volo i tappi di sughero numerati, in ordine da 10 a 1: ognuno salta via con un botto, accende un fuoco d'artificio e muove l'orologio verso mezzanotte. Alla fine il cielo scrive 2027 e compaiono gli auguri. Scena notturna di Salerno sul mare, con castello, campanile, lungomare e palme; gioco arcade di riflessi, biglietto d'auguri interattivo, con un badge che porta al sito dell'autore.">
+<meta name="description" content="Gli auguri di Buon Anno di Giuseppe Trotta: prendi al volo i tappi di spumante, da 10 a 1, e porta l'orologio del campanile a mezzanotte. Capodanno 2027 a Salerno.">
 <link rel="canonical" href="https://giuseppetrotta82.github.io/eventi/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://giuseppetrotta82.github.io/eventi/">
 <meta property="og:site_name" content="Giuseppe Trotta">
 <meta property="og:title" content="Accendi il 2027 · Auguri da Salerno">
-<meta property="og:description" content="Tocca i razzi da 10 a 1, porta l'orologio a mezzanotte e accendi i fuochi sul golfo. Buon Anno!">
+<meta property="og:description" content="Prendi i tappi al volo, da 10 a 1, porta l'orologio a mezzanotte e accendi i fuochi sul golfo. Buon Anno!">
 <meta property="og:image" content="https://giuseppetrotta82.github.io/eventi/anteprima.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -52,11 +52,11 @@ button:focus-visible,#gt:focus-visible{outline:3px solid var(--gold);outline-off
 #snd{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;font-size:14px;background:#061a2e;box-shadow:none}
 [hidden]{display:none!important}
 </style></head><body>
-<canvas id="c" aria-label="Area di gioco: tocca i razzi numerati in ordine, da 10 a 1"></canvas>
+<canvas id="c" aria-label="Area di gioco: tocca i tappi numerati in ordine, da 10 a 1"></canvas>
 <header>
-<div id="intro"><h1>Accendi il 2027</h1><p>Capodanno a Salerno: tocca i razzi in ordine, da 10 a 1, e fai arrivare l'orologio a mezzanotte.</p></div>
+<div id="intro"><h1>Accendi il 2027</h1><p>Capodanno a Salerno: prendi i tappi al volo, da 10 a 1, e fai arrivare l'orologio a mezzanotte.</p></div>
 <div id="hud" hidden><b id="n">Tocca il 10</b><span id="msg" aria-live="polite">Si parte!</span></div>
-<div id="end" hidden><h2 aria-label="Auguri di Buon Anno 2027">Auguri di Buon Anno</h2><p><strong>Giuseppe</strong></p></div>
+<div id="end" hidden><h2 aria-label="Auguri di Buon Anno 2027">Auguri di Buon Anno</h2><p>da <strong>Giuseppe</strong></p></div>
 </header>
 <div id="foot"><button id="go">Gioca</button>
 <button id="sh" hidden>Manda gli auguri con il tuo nome</button>
@@ -138,7 +138,7 @@ $('nm').onsubmit=e=>{e.preventDefault();const k=clean($('nmi').value);
  if(!k){$('hint').textContent='Scrivi il tuo nome';$('nmi').focus();return}
  try{localStorage.setItem('mz-nome',k)}catch(e){}
  const u=SITE+'?da='+encodeURIComponent(k),
-  t='Auguri di Buon Anno da '+k+" \u{1F386} Tocca i razzi, porta l'orologio a mezzanotte e accendi i fuochi su Salerno: ",
+  t='Auguri di Buon Anno da '+k+" \u{1F386} Prendi i tappi al volo, porta l'orologio a mezzanotte e accendi i fuochi su Salerno: ",
   w='https://wa.me/?text='+encodeURIComponent(t+u);
  $('hint').textContent='Apro WhatsApp\u2026';
  if(!open(w,'_blank','noopener'))location.href=w};
@@ -150,11 +150,26 @@ addEventListener('keydown',e=>{if(mode==='play'&&/^\d$/.test(e.key)){const k=+e.
 function spawn(){const on=rk.map(r=>r.n);let k=left;if(on.includes(left)){const f=[];for(let i=left-1;i>0;i--)if(!on.includes(i))f.push(i);if(!f.length||rk.length>4)return;k=f[Math.random()*Math.min(4,f.length)|0]}
 const w=Math.min(W-90,520);let q;do q=Math.random()*4|0;while(q===lane);lane=q;rk.push({n:k,x:W/2-w/2+w*q/3,y:H-QUAY,c:cols[k%6],v:H*(.15+(10-left)*.006),w:0})}
 function rocket(r){const X=r.x+(r.w>0?Math.sin(t*50)*4:0);x.save();x.translate(X,r.y);
-const f=x.createLinearGradient(0,28,0,74);f.addColorStop(0,'#fff3d0');f.addColorStop(.3,'#ffc857');f.addColorStop(1,'#ff6b5e00');x.fillStyle=f;x.beginPath();x.moveTo(-9,30);x.quadraticCurveTo(0,60+(calm?0:Math.sin(t*30+r.x)*12),9,30);x.fill();
-x.fillStyle='#8a1d1d';x.beginPath();x.moveTo(-18,8);x.lineTo(-31,32);x.lineTo(-14,28);x.moveTo(18,8);x.lineTo(31,32);x.lineTo(14,28);x.fill();
-x.fillStyle='#d93a35';x.beginPath();x.moveTo(-21,-14);x.quadraticCurveTo(-14,-38,0,-48);x.quadraticCurveTo(14,-38,21,-14);x.fill();
-x.fillStyle=r.c;x.beginPath();x.moveTo(-21,-16);x.lineTo(21,-16);x.lineTo(18,30);x.lineTo(-18,30);x.fill();x.fillStyle='#061a2e40';x.beginPath();x.moveTo(11,-16);x.lineTo(21,-16);x.lineTo(18,30);x.lineTo(10,30);x.fill();
-x.fillStyle='#fff';x.beginPath();x.arc(0,4,17,0,7);x.fill();x.fillStyle='#061a2e';x.font='800 22px Figtree,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(r.n,0,5);x.restore()}
+// la scia di bollicine che si lascia dietro
+for(let i=0;i<7;i++){const p=i/7,yy=32+p*50,rr=5-p*3.6,wob=calm?0:Math.sin(t*13+i*1.7+r.x)*(3+p*5);
+ x.globalAlpha=(1-p)*.8;x.fillStyle=i%2?'#fff3d0':r.c;x.beginPath();x.arc(wob,yy,Math.max(1,rr),0,7);x.fill()}
+x.globalAlpha=1;
+// il sughero: testa a fungo e gambo
+x.fillStyle='#e8c796';x.beginPath();x.moveTo(-22,-4);x.quadraticCurveTo(-22,-34,0,-34);x.quadraticCurveTo(22,-34,22,-4);x.closePath();x.fill();
+x.fillStyle='#d9b071';x.fillRect(-15,-4,30,22);
+x.fillStyle='#061a2e2b';x.fillRect(8,-4,7,22);
+x.beginPath();x.moveTo(11,-33);x.quadraticCurveTo(22,-28,22,-4);x.lineTo(14,-4);x.quadraticCurveTo(16,-24,11,-33);x.closePath();x.fill();
+x.fillStyle='#bf8f57';x.fillRect(-22,-6,44,3.5);
+x.fillStyle='#c0915955';for(let i=0;i<6;i++){x.beginPath();x.arc(-15+i*6,-26+(i%2)*8,1.7,0,7);x.fill()}
+// la capsula colorata e la gabbietta
+x.fillStyle=r.c;x.beginPath();x.moveTo(-15,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(-13,29);x.closePath();x.fill();
+x.fillStyle='#061a2e33';x.beginPath();x.moveTo(8,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(6,29);x.closePath();x.fill();
+x.strokeStyle='#efdcae';x.lineWidth=1.8;x.lineCap='round';
+x.beginPath();x.moveTo(-14,20.500);x.lineTo(14,20.500);x.stroke();
+for(const a of[-8,0,8]){x.beginPath();x.moveTo(a,18);x.lineTo(a*.85,29);x.stroke()}
+// il numero
+x.fillStyle='#fff';x.beginPath();x.arc(0,-15,12.500,0,7);x.fill();x.fillStyle='#e0cfae';x.beginPath();x.arc(0,-15,12.500,.6,2.1);x.fill();
+x.fillStyle='#061a2e';x.font='800 19px Figtree,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(r.n,0,-14);x.restore()}
 function tick(now){const dt=Math.min((now-last)/1000||0,.04);last=now;t+=dt;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(bg,0,0,W,H);
 const goal=mode==='end'?0:left*Math.PI/6*.97;hand+=(goal-hand)*Math.min(1,dt*6);hands();
 glow=glow.filter(g=>(g.l-=dt*1.1)>0);x.globalCompositeOperation='lighter';for(const g of glow){for(const[a,b,r,k]of[[g.x,g.y,170,.4],[g.x,sea+20,90,.35]]){const q=x.createRadialGradient(a,b,0,a,b,r);q.addColorStop(0,g.c);q.addColorStop(1,'#0000');x.globalAlpha=g.l*k;x.fillStyle=q;x.fillRect(a-r,b-r,r*2,r*2)}}
