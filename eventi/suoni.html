@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quale finale per il 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061a2e">
+<link rel="icon" type="image/png" sizes="192x192" href="icona.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#ffc857;--red:#d93a35}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 18px calc(44px + env(safe-area-inset-bottom));background:linear-gradient(#061a2e,#0d3a52);color:#fff;font:600 16px/1.5 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1{font:400 clamp(28px,8vw,40px)/1.1 Limelight,Georgia,serif;margin:0 0 8px;text-align:center}
+.sub{max-width:42ch;margin:0 auto 28px;text-align:center;color:#cfe3ef}
+.g{display:grid;gap:18px;max-width:620px;margin:0 auto}
+article{background:#06202f;border:1px solid #1d4a63;border-radius:18px;padding:18px}
+h2{font:800 19px/1.2 Figtree,system-ui,sans-serif;margin:0 0 6px}
+p{margin:0 0 14px;color:#cfe3ef}
+button{display:block;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:27px;background:var(--gold);color:#061a2e;font:800 17px/1 Figtree,system-ui,sans-serif;box-shadow:0 5px 0 #a87a28;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #a87a28}
+button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 5px 0 #8a1d1d}
+footer{max-width:42ch;margin:30px auto 0;text-align:center;color:#9fc0d2;font-size:14px}
+</style></head><body>
+<h1>Quale finale?</h1>
+<p class="sub">Quattro modi di chiudere la partita. Alza il volume e sentili: durano sette secondi l'uno. Nessuno di questi copia una canzone di qualcuno, sono tutti suonati dalla pagina sul momento.</p>
+<div class="g">
+<article><h2>1 · Batucada</h2><p>Tamburi di samba, fischietto e battimani, come quando alla festa parte il trenino. L'idea che avevi tu, senza prendere la canzone di nessuno.</p><button data-f="batucada">Ascolta la batucada</button></article>
+<article><h2>2 · Campane a festa</h2><p>Le campane della mezzanotte, il tappo che salta e la gente che urla. Nessuna melodia: solo il Capodanno vero.</p><button data-f="campane">Ascolta le campane</button></article>
+<article><h2>3 · Carillon</h2><p>La stessa musica che c'e' adesso, ma suonata come un carillon invece che col fischio del sintetizzatore. Se il problema era il suono e non la canzone, e' questa.</p><button data-f="carillon">Ascolta il carillon</button></article>
+<article><h2>4 · Campane e poi festa</h2><p>Le campane aprono, il tappo salta e parte la batucada. Il piu' lungo e il piu' pieno dei quattro.</p><button data-f="misto">Ascolta tutto insieme</button></article>
+</div>
+<footer>Dimmi il numero che preferisci e lo monto nel gioco al posto del jingle di adesso.</footer>
+<script>
+{
+let ac,out,NB,playing=null,stopAt=0;
+function init(){if(ac)return;ac=new(window.AudioContext||webkitAudioContext)();
+ const L=ac.sampleRate*2|0;NB=ac.createBuffer(1,L,ac.sampleRate);const d=NB.getChannelData(0);
+ for(let i=0;i<L;i++)d[i]=Math.random()*2-1}
+// --- mattoni sonori ---
+function mk(ac,out,NB){
+ const noise=(w,len,f,q,v,type)=>{const s=ac.createBufferSource();s.buffer=NB;s.loop=true;
+  const b=ac.createBiquadFilter();b.type=type||'bandpass';b.frequency.value=f;b.Q.value=q;
+  const g=ac.createGain();g.gain.setValueAtTime(v,w);g.gain.exponentialRampToValueAtTime(.0001,w+len);
+  s.connect(b).connect(g).connect(out);s.start(w);s.stop(w+len+.05)};
+ const surdo=(w,f,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  o.frequency.setValueAtTime(f*2.4,w);o.frequency.exponentialRampToValueAtTime(f,w+.055);
+  g.gain.setValueAtTime(v,w);g.gain.exponentialRampToValueAtTime(.001,w+.4);
+  o.connect(g).connect(out);o.start(w);o.stop(w+.46)};
+ const apito=(w,len)=>{for(const fr of[2080,2640]){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=fr;
+   g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.05,w+.012);g.gain.setValueAtTime(.05,w+len-.03);g.gain.exponentialRampToValueAtTime(.001,w+len);
+   const l=ac.createOscillator(),lg=ac.createGain();l.type='sine';l.frequency.value=24;lg.gain.value=70;l.connect(lg).connect(o.frequency);l.start(w);l.stop(w+len);
+   o.connect(g).connect(out);o.start(w);o.stop(w+len+.03)}};
+ const pop=w=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  o.frequency.setValueAtTime(980,w);o.frequency.exponentialRampToValueAtTime(95,w+.045);
+  g.gain.setValueAtTime(.75,w);g.gain.exponentialRampToValueAtTime(.001,w+.13);
+  o.connect(g).connect(out);o.start(w);o.stop(w+.18);noise(w,.035,2600,1.2,.35)};
+ const folla=(w,len,v)=>{const s=ac.createBufferSource();s.buffer=NB;s.loop=true;
+  const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=950;b.Q.value=.6;
+  const g=ac.createGain();g.gain.setValueAtTime(.0001,w);g.gain.linearRampToValueAtTime(v,w+.5);
+  g.gain.setValueAtTime(v,w+len-1.2);g.gain.exponentialRampToValueAtTime(.0001,w+len);
+  s.connect(b).connect(g).connect(out);s.start(w);s.stop(w+len+.05);
+  for(let i=0;i<7;i++){const q=w+.3+Math.random()*(len-1.5),o=ac.createOscillator(),gg=ac.createGain();
+   o.type='sine';o.frequency.setValueAtTime(1800+Math.random()*900,q);o.frequency.exponentialRampToValueAtTime(2900,q+.18);
+   gg.gain.setValueAtTime(.001,q);gg.gain.linearRampToValueAtTime(.035,q+.04);gg.gain.exponentialRampToValueAtTime(.001,q+.22);
+   o.connect(gg).connect(out);o.start(q);o.stop(q+.26)}};
+ const campana=(w,f,v,len)=>{[[.5,.5],[1,1],[1.19,.45],[1.5,.4],[2,.5],[2.67,.2],[3.4,.12]].forEach(([m,a])=>{
+   const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+   g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(v*a,w+.006);
+   g.gain.exponentialRampToValueAtTime(.0001,w+len*(1-.13*Math.log2(m+1)));
+   o.connect(g).connect(out);o.start(w);o.stop(w+len+.1)})};
+ const carillon=(w,f,v,len)=>{[[1,1],[2.76,.42],[5.4,.2],[8.9,.08]].forEach(([m,a])=>{
+   const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+   g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(v*a,w+.004);
+   g.gain.exponentialRampToValueAtTime(.0001,w+len/(1+.5*Math.log2(m+1)));
+   o.connect(g).connect(out);o.start(w);o.stop(w+len+.1)})};
+ return{noise,surdo,apito,pop,folla,campana,carillon};
+}
+// --- i quattro finali ---
+const FIN={};
+FIN.batucada=(ac,out,NB,t0)=>{const{noise,surdo,apito,folla}=mk(ac,out,NB),P=.3;
+ apito(t0,.16);apito(t0+.22,.16);apito(t0+.44,.3);
+ folla(t0+.2,7,.07);
+ const s0=t0+.85;
+ for(let b=0;b<16;b++){const w=s0+b*P;
+  if(b%2===1)surdo(w,58,.85);
+  if(b%4===2)surdo(w+P/2,74,.5);
+  for(let i=0;i<4;i++)noise(w+i*P/4,.045,1600+(i===0?900:0),2.4,i===0?.22:.12);
+  for(let i=0;i<2;i++)noise(w+i*P/2+P/4,.03,7000,.8,.1,'highpass');
+  if(b>5&&b%2===1){noise(w,.07,1250,1.1,.3);noise(w+.012,.06,1700,1,.2)}}
+ apito(s0+16*P,.5);
+ return 7.4};
+FIN.campane=(ac,out,NB,t0)=>{const{pop,folla,campana}=mk(ac,out,NB);
+ const F=[262,196,330,233];
+ for(let i=0;i<9;i++)campana(t0+i*.62,F[i%4],.3,3.4);
+ pop(t0+2.4);pop(t0+2.75);pop(t0+3.3);
+ folla(t0+2.3,5,.11);
+ return 7.2};
+FIN.carillon=(ac,out,NB,t0)=>{const{carillon}=mk(ac,out,NB);
+ const N={g:392,C:523.3,D:587.3,E:659.3,G:784,A:880},
+ full=[['g',1],['C',1.5],['C',.5],['C',1],['E',1],['D',1.5],['C',.5],['D',1],['E',1],['C',1.5],['C',.5],['E',1],['G',1],['A',3]];
+ let q=t0+.15;for(const[k,l]of full){carillon(q,N[k],.3,1.9);carillon(q+.006,N[k]*2,.07,1.2);q+=l*.42}
+ return q-t0+1.6};
+FIN.misto=(ac,out,NB,t0)=>{const{pop,folla,campana}=mk(ac,out,NB),F=[262,196,330,233];
+ for(let i=0;i<5;i++)campana(t0+i*.6,F[i%4],.3,3.2);
+ pop(t0+2.5);pop(t0+2.8);folla(t0+2.4,7.5,.09);
+ FIN.batucada(ac,out,NB,t0+2.9);
+ return 10.4};
+window.FIN=FIN;
+// --- i pulsanti ---
+document.querySelectorAll('button[data-f]').forEach(b=>{b.onclick=()=>{
+ init();ac.resume();
+ if(out)try{out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}
+ out=ac.createGain();out.gain.value=.85;
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=8;
+ out.connect(comp).connect(ac.destination);
+ document.querySelectorAll('button[data-f]').forEach(o=>o.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');
+ const d=FIN[b.dataset.f](ac,out,NB,ac.currentTime+.08);
+ clearTimeout(playing);playing=setTimeout(()=>b.setAttribute('aria-pressed','false'),d*1000)}});
+// --- prova automatica: rende i quattro finali e misura il livello ---
+if(location.search.includes('test')){(async()=>{const r=[];
+ for(const k of['batucada','campane','carillon','misto']){
+  const oc=new OfflineAudioContext(1,44100*12,44100);
+  const L=44100*2,nb=oc.createBuffer(1,L,44100),d=nb.getChannelData(0);
+  for(let i=0;i<L;i++)d[i]=Math.random()*2-1;
+  const g=oc.createGain();g.gain.value=.85;const c=oc.createDynamicsCompressor();g.connect(c).connect(oc.destination);
+  const dur=FIN[k](oc,g,nb,.05);
+  const buf=await oc.startRendering(),ch=buf.getChannelData(0);
+  let pk=0,sq=0;for(let i=0;i<ch.length;i++){const v=Math.abs(ch[i]);if(v>pk)pk=v;sq+=ch[i]*ch[i]}
+  r.push(k+':durata='+dur.toFixed(1)+'s,picco='+pk.toFixed(2)+',rms='+Math.sqrt(sq/ch.length).toFixed(3))}
+ document.documentElement.dataset.prova=r.join(' | ')})()}
+}
+</script></body></html>
